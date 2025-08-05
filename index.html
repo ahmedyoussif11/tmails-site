@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMAILS - Temp Mail</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    label, select, input {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    input, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .email-box {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TMAILS - بريد مؤقت</h1>
+    <label for="username">ادخل اسم المستخدم</label>
+    <input type="text" id="username" placeholder="مثال: ahmed123">
+
+    <label for="domain">اختر النطاق</label>
+    <select id="domain">
+      <option value="tmails.co.uk">@tmails.co.uk</option>
+      <option value="tmails.uk">@tmails.uk</option>
+    </select>
+
+    <button onclick="generateEmail()">إنشاء البريد</button>
+
+    <div class="email-box" id="emailBox"></div>
+  </div>
+
+  <script>
+    function generateEmail() {
+      const username = document.getElementById("username").value.trim();
+      const domain = document.getElementById("domain").value;
+      const emailBox = document.getElementById("emailBox");
+
+      if (!username) {
+        emailBox.innerText = "يرجى إدخال اسم مستخدم صالح.";
+        return;
+      }
+
+      const email = `${username}@${domain}`;
+      emailBox.innerText = `البريد المؤقت الخاص بك: ${email}`;
+    }
+  </script>
+</body>
+</html>
